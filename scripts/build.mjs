@@ -25,7 +25,6 @@ await copyFile(path.join(root, 'src/styles/plus.css'), path.join(dist, 'assets/p
 await copyFile(path.join(root, 'src/styles/articles.css'), path.join(dist, 'assets/articles.css'));
 
 const logo = '<img class="logo-light" src="/assets/logo-light.png" alt="بی‌نهایت"><img class="logo-dark" src="/assets/logo-dark.png" alt="بی‌نهایت">';
-const posters = ['/assets/showreel-karbala.png', '/assets/showreel-flight.png', '/assets/showreel-worldcup.png'];
 function siteHeader(route) {
   return headerTemplate.replace('{{HEADER_CLASS}}', route === '/' ? '' : 'header-solid')
     .replace('{{SITE_LOGO}}', logo)
@@ -40,7 +39,7 @@ function framePlayer() {
   if (frameVideo.src) {
     if (!/^\/assets\/[a-z0-9-]+\.mp4$/.test(frameVideo.src)) throw new Error('Invalid local frame video');
     if (frameVideo.poster && !/^\/assets\/[a-z0-9-]+\.(?:jpg|png|webp)$/.test(frameVideo.poster)) throw new Error('Invalid frame video poster');
-    player = `<video src="${escape(frameVideo.src)}"${frameVideo.poster ? ` poster="${escape(frameVideo.poster)}"` : ''} controls playsinline preload="metadata" aria-label="${escape(frameVideo.title)}"><a href="${escape(frameVideo.src)}">دریافت ویدئو</a></video>`;
+    player = `<video src="${escape(frameVideo.src)}"${frameVideo.poster ? ` poster="${escape(frameVideo.poster)}"` : ''} controls playsinline preload="none" aria-label="${escape(frameVideo.title)}"><a href="${escape(frameVideo.src)}">دریافت ویدئو</a></video>`;
   } else if (frameVideo.embedUrl) {
     const embed = new URL(frameVideo.embedUrl);
     if (embed.protocol !== 'https:' || !['www.aparat.com', 'aparat.com'].includes(embed.hostname)) throw new Error('Invalid frame video embed');
@@ -79,11 +78,6 @@ for (const page of metadata) {
   main = main.replace('<!--FRAME_VIDEO-->', framePlayer());
   main = main.replace('<!--OPENAI_X_VIDEO-->', xVideo);
   if (page.route === '/') {
-    let index = 0;
-    main = main.replace(/<figure class="slide[^\"]*"[^>]*>[\s\S]*?<\/figure>/g, () => {
-      const i = index++;
-      return `<figure class="slide${i === 0 ? ' slide-active' : ''}" aria-hidden="${i !== 0}"><video src="/assets/showreel-0${i + 1}.mp4" poster="${posters[i]}" muted playsinline preload="${i === 0 ? 'auto' : 'metadata'}" aria-label="${['روایت تاریخی و آیینی', 'روایت داستانی', 'تیزر و محتوای برند'][i]}"></video></figure>`;
-    });
     let dot = 0;
     main = main.replace(/<button class="(?:active)?" aria-label="نمایش اسلاید [123]"><\/button>/g, () => {
       const i = dot++;

@@ -11,8 +11,8 @@
   },
   {
     "name": "article-openai-cover.webp",
-    "bytes": 61354,
-    "sha256": "cb0c636bdb165accf9d00a3b50a03c151209979a3f8ffd5f3f8341205aebcf15"
+    "bytes": 45850,
+    "sha256": "54a34e61bfc9b2245b07009afeef7701720e8a03137cbea50e41fe73a46d81a8"
   },
   {
     "name": "article-openai-dots-original.jpg",
@@ -21,8 +21,8 @@
   },
   {
     "name": "article-openai-dots.webp",
-    "bytes": 119324,
-    "sha256": "0b9bab6bfc14d1029223147ebd652e1e81bafbc4d819d84f92f93319ddd1a0d2"
+    "bytes": 83578,
+    "sha256": "2ec17db08121a3d9a85c6d35eea67e7a650294a8fa8e334b1f337400c7bb9c49"
   },
   {
     "name": "article-openai-features-original.png",
@@ -31,8 +31,8 @@
   },
   {
     "name": "article-openai-features.webp",
-    "bytes": 132374,
-    "sha256": "1fb54969d7272d690920c81228be9c4be690d065457ff52da4fff83a516dbdb4"
+    "bytes": 78598,
+    "sha256": "a4329f53a9ca566dbd2b3f4a566e453ae24359dafd3a6627b246fd9ccba461f5"
   },
   {
     "name": "article-openai-models-original.jpg",
@@ -41,8 +41,8 @@
   },
   {
     "name": "article-openai-models.webp",
-    "bytes": 117016,
-    "sha256": "abad8ec87eb7b7ae4e2b2a616b351e91a618ab891892dacbf32abb5ba2a65d24"
+    "bytes": 89060,
+    "sha256": "3bab8328b69e42b1d8c296ffc73b3381de36ffc4d812225674507a1e2c6dead2"
   },
   {
     "name": "article-openai-profile-original.jpg",
@@ -51,8 +51,8 @@
   },
   {
     "name": "article-openai-profile.webp",
-    "bytes": 106564,
-    "sha256": "60d3f9d51198fa0ac670bf7440e9bbe7f68e161d47f8291892027a0f491e138e"
+    "bytes": 81874,
+    "sha256": "5e9762f9715990f05f97813e14ceaca54f8fc4beacb7268a6b8d78c6a63c4658"
   },
   {
     "name": "article-openai-reasoning-original.jpg",
@@ -61,8 +61,8 @@
   },
   {
     "name": "article-openai-reasoning.webp",
-    "bytes": 95642,
-    "sha256": "b1cf6f3d486e97f2109ee10a592301f8311cbcca0009c681b4ac375f80a1db61"
+    "bytes": 75792,
+    "sha256": "84a24dc3f4683639fa197ad06e2fb319d04bfc75e8748066fd7c312930b2e951"
   },
   {
     "name": "article-openai-sol-original.png",
@@ -71,8 +71,8 @@
   },
   {
     "name": "article-openai-sol.webp",
-    "bytes": 84640,
-    "sha256": "9fe4e0d754eef805cd04c87023ef8d02e937a31a82bf761698950c0e218378d7"
+    "bytes": 48042,
+    "sha256": "80bc362a1a1df9b930306410a1eb3a4f3c6006565786678bf667de983018ef89"
   },
   {
     "name": "article-openai-space-clipboard-original.jpg",
@@ -86,8 +86,8 @@
   },
   {
     "name": "article-openai-space.webp",
-    "bytes": 121178,
-    "sha256": "ab88a401c3c93e47179387c473e7de96fc1fd2235a2184eacdca2a8436c48661"
+    "bytes": 66548,
+    "sha256": "f68369a1d771d5c56b3d0daa9d39a7b97b420b593528985a30e106e0a5245fae"
   },
   {
     "name": "article-openai-ultrafast-original.jpg",
@@ -96,8 +96,8 @@
   },
   {
     "name": "article-openai-ultrafast.webp",
-    "bytes": 108352,
-    "sha256": "a50e8727c87d1aafb2a28124a8797c50861560089ee69acc1efc77f7b64ed87b"
+    "bytes": 82702,
+    "sha256": "cc5c99d8d64c1d738253b37980a4dd4ca59a42633125e7f413bfc7f74ece9e4f"
   },
   {
     "name": "article-qwen-features-original.png",
@@ -106,8 +106,8 @@
   },
   {
     "name": "article-qwen-features.webp",
-    "bytes": 114994,
-    "sha256": "4ce985cbbaf6984eb9267268e414911dbd4743e32cd84e64a8746c080ccd8838"
+    "bytes": 62990,
+    "sha256": "df2d839d8427d5b95a7ad732707b716aab84f4538d742687645dbafec6a69b2a"
   },
   {
     "name": "articles.css",
@@ -148,6 +148,11 @@
     "name": "frame-sansor-poster.jpg",
     "bytes": 108710,
     "sha256": "a659bd2b8407f9cc984e049d3d47f4465622cc8b5e0bdcfc9a47289754880023"
+  },
+  {
+    "name": "frame-sansor-poster.webp",
+    "bytes": 54484,
+    "sha256": "36ebd33b57beaa3e7d32caf20e37350387e65e151a84a6f4284f086e63abe5e7"
   },
   {
     "name": "frame-sansor.mp4",
@@ -220,14 +225,29 @@
     "sha256": "73a2e7928ef960b5489767f0919e2bb56e2aab31aaf7b35acbc29490e4b7fe0b"
   },
   {
+    "name": "showreel-flight.webp",
+    "bytes": 171904,
+    "sha256": "756be9206afdd867661c93f8c86b9239baa653bef903538ae1083af19ec5eb16"
+  },
+  {
     "name": "showreel-karbala.png",
     "bytes": 1681493,
     "sha256": "7e9a44c2849f91c88391560216c66c9e2c2f3cdfcdf9ec04b8fe853eda72cd68"
   },
   {
+    "name": "showreel-karbala.webp",
+    "bytes": 232452,
+    "sha256": "8a7feccc0738a7257ed1a8ee3306ead72a2184c06377fe819360bf15da3c7b67"
+  },
+  {
     "name": "showreel-worldcup.png",
     "bytes": 1521992,
     "sha256": "261d58b874a0ea1788d0b13f5217dad4c0a491365d58731a633c522f356fe80a"
+  },
+  {
+    "name": "showreel-worldcup.webp",
+    "bytes": 378486,
+    "sha256": "31716b9749491e9af357f56cf80e0b12551d05802e914c80d9305698042553a9"
   },
   {
     "name": "theme-init.js",
