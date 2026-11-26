@@ -1,15 +1,15 @@
 /* Local brand assets and theme corrections; the reference layout is retained. */
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-HairLine.woff") format("woff");font-style:normal;font-weight:50;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-Thin.woff") format("woff");font-style:normal;font-weight:100;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-ExtraLight.woff") format("woff");font-style:normal;font-weight:200;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-Light.woff") format("woff");font-style:normal;font-weight:300;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-Regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-Medium.woff") format("woff");font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-SemiBold.woff") format("woff");font-style:normal;font-weight:600;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-Bold.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-ExtraBold.woff") format("woff");font-style:normal;font-weight:800;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-Black.woff") format("woff");font-style:normal;font-weight:900;font-display:swap}
-@font-face{font-family:Damoon;src:url("../fonts/DAMOON_FANUM-Heavy.woff") format("woff");font-style:normal;font-weight:1000;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-HairLine.woff2") format("woff2");font-style:normal;font-weight:50;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-Thin.woff2") format("woff2");font-style:normal;font-weight:100;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-ExtraLight.woff2") format("woff2");font-style:normal;font-weight:200;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-Light.woff2") format("woff2");font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-Medium.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-SemiBold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-ExtraBold.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-Black.woff2") format("woff2");font-style:normal;font-weight:900;font-display:swap}
+@font-face{font-family:Damoon;src:url("../fonts/DAMOON-Heavy.woff2") format("woff2");font-style:normal;font-weight:1000;font-display:swap}
 
 :root{color-scheme:dark}
 html[data-theme="light"]{color-scheme:light;--black:#f4f3ef;--panel:#fff;--line:#00000024;--muted:#5e5e5e;--soft:#5e5e5e;--white:#161616}

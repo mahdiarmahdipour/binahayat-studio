@@ -77,12 +77,12 @@ for (const filename of htmlFiles) {
   }
 }
 
-const fonts = files.filter(filename => filename.toLowerCase().endsWith('.woff') && filename.startsWith(path.join(dist, 'fonts') + path.sep));
-if (fonts.length !== 11) report(`Expected 11 original WOFF fonts; found ${fonts.length}.`);
+const fonts = files.filter(filename => filename.toLowerCase().endsWith('.woff2') && filename.startsWith(path.join(dist, 'fonts') + path.sep));
+if (fonts.length !== 11) report(`Expected 11 Damoon WOFF2 fonts; found ${fonts.length}.`);
 const fontWeights = ['Thin', 'Black', 'Bold', 'ExtraBold', 'ExtraLight', 'HairLine', 'Heavy', 'Light', 'Medium', 'Regular', 'SemiBold'];
 for (const weight of fontWeights) {
-  const filename = path.join(dist, 'fonts', `DAMOON_FANUM-${weight}.woff`);
-  if (!fonts.includes(filename)) report(`Missing original font: ${path.basename(filename)}`);
+  const filename = path.join(dist, 'fonts', `DAMOON-${weight}.woff2`);
+  if (!fonts.includes(filename)) report(`Missing Damoon WOFF2 font: ${path.basename(filename)}`);
 }
 for (const number of ['01', '02', '03']) {
   const filename = path.join(dist, 'assets', `showreel-${number}.mp4`);
@@ -105,5 +105,5 @@ if (errors.length) {
   console.error(errors.map(message => `- ${message}`).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${pages.length} pages, ${fonts.length} WOFF fonts, 3 original videos, all internal HTML links/assets, and ${javascriptFiles.length} JavaScript files.`);
+  console.log(`Validated ${pages.length} pages, ${fonts.length} WOFF2 fonts, 3 original videos, all internal HTML links/assets, and ${javascriptFiles.length} JavaScript files.`);
 }

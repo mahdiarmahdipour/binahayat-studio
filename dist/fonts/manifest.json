@@ -1,5 +1,60 @@
 [
   {
+    "name": "DAMOON-Black.woff2",
+    "bytes": 75608,
+    "sha256": "6a9eca461e7d68a8c12ade4121d38cc38e4dc54bae3b450f457a3e4f68cdd29d"
+  },
+  {
+    "name": "DAMOON-Bold.woff2",
+    "bytes": 75776,
+    "sha256": "614aa4b091b792d47fb18ac188f4767b44e6ab3c40114fdc91d15711b48d8042"
+  },
+  {
+    "name": "DAMOON-ExtraBold.woff2",
+    "bytes": 76032,
+    "sha256": "8deafae0610d2233b27d778b798c37d47b7508563096636cd62676f3d15e06dc"
+  },
+  {
+    "name": "DAMOON-ExtraLight.woff2",
+    "bytes": 73836,
+    "sha256": "14b8bbf5a08ecb34526c87ac952ac4ac2a361e7ed281dd11f4b33d827ceb022f"
+  },
+  {
+    "name": "DAMOON-HairLine.woff2",
+    "bytes": 68612,
+    "sha256": "ad5d623c8651dff5e15116f442255c6c59ecc7aeae346fbfc7dadcef039cc7d5"
+  },
+  {
+    "name": "DAMOON-Heavy.woff2",
+    "bytes": 70612,
+    "sha256": "df5f670fc0eab3c5eea0b1c410db7522155dbd1feb99a9b15722d1ec7f0530f5"
+  },
+  {
+    "name": "DAMOON-Light.woff2",
+    "bytes": 74448,
+    "sha256": "088301e114c62893940ac94f0a0bec047034df19ee0232f0e2b7ef0c0e18351b"
+  },
+  {
+    "name": "DAMOON-Medium.woff2",
+    "bytes": 75116,
+    "sha256": "7e0bca32ff7696d21018a7e509810cd824914a0f1f5f1abb4774015bbc97eb1e"
+  },
+  {
+    "name": "DAMOON-Regular.woff2",
+    "bytes": 71272,
+    "sha256": "c05da27c0fc26ff862f26de6dab583799ce79065e545f84449dae6899cb78550"
+  },
+  {
+    "name": "DAMOON-SemiBold.woff2",
+    "bytes": 74932,
+    "sha256": "663a551f9f24201d3802f0a6d0c6ca4f20625d2b757c595bfd055c68dd5eafd5"
+  },
+  {
+    "name": "DAMOON-Thin.woff2",
+    "bytes": 73220,
+    "sha256": "88778c5fee5e6e4aaf7d175107485eb3e8985348308931137229093f3c1f8aa1"
+  },
+  {
     "name": "DAMOON_FANUM-Black.woff",
     "bytes": 86916,
     "sha256": "7cc3185515cc74d29a4827a13b1a3cd65b73e0acbab4691cfe297b83833b0057"

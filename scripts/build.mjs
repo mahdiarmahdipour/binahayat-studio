@@ -64,6 +64,9 @@ function collection(slug, title) {
   }).join('');
   return `<section class="video-collection section shell"><div class="section-kicker"><span>ویدیوها</span><small>${escape(title)}</small></div><div class="aparat-grid">${cards}</div></section>`;
 }
+const fontPreloads = ['Medium', 'Black'].map(weight =>
+  `<link rel="preload" href="/fonts/DAMOON-${weight}.woff2" as="font" type="font/woff2" crossorigin>\n`
+).join('');
 for (const page of metadata) {
   let main = await readFile(path.join(root, 'src/pages', page.file), 'utf8');
   const headerMarkup = siteHeader(page.route);
@@ -99,8 +102,9 @@ for (const page of metadata) {
   main = main.replace(/class="logo-(light|dark)" src="([^"]+)" alt="بی‌نهایت"/g, 'class="logo-$1" src="$2" alt="" aria-hidden="true"');
   const collaborationScripts = page.route === '/collaboration' ? '<script src="/assets/collaboration-config.js" defer></script>\n<script src="/assets/collaboration-form.js" defer></script>\n' : '';
   const extraCss = page.route.startsWith('/plus') ? '<link rel="stylesheet" href="/assets/plus.css">\n' : page.route.startsWith('/blog') ? '<link rel="stylesheet" href="/assets/articles.css">\n' : '';
+  const preload = page.route === '/' || page.route.startsWith('/blog') ? fontPreloads : '';
   const externalMedia = page.route === '/blog/openai-devday-2026' ? '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' : '';
-  const html = `<!doctype html>\n<html lang="fa" dir="rtl" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escape(page.title)}</title>\n<meta name="description" content="${escape(page.description)}">\n<meta name="color-scheme" content="light dark">\n<link rel="icon" href="/assets/logo-icon.jpg">\n<script src="/assets/theme-init.js"></script>\n<link rel="stylesheet" href="/assets/reference.css">\n<link rel="stylesheet" href="/assets/theme.css">\n${extraCss}${collaborationScripts}<script src="/assets/app.js" defer></script>\n</head>\n<body${page.route.startsWith('/plus') ? ' class="site-plus"' : ''}>${main}${externalMedia}</body>\n</html>\n`;
+  const html = `<!doctype html>\n<html lang="fa" dir="rtl" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escape(page.title)}</title>\n<meta name="description" content="${escape(page.description)}">\n<meta name="color-scheme" content="light dark">\n<link rel="icon" href="/assets/logo-icon.jpg">\n${preload}<script src="/assets/theme-init.js"></script>\n<link rel="stylesheet" href="/assets/reference.css">\n<link rel="stylesheet" href="/assets/theme.css?v=woff2">\n${extraCss}${collaborationScripts}<script src="/assets/app.js" defer></script>\n</head>\n<body${page.route.startsWith('/plus') ? ' class="site-plus"' : ''}>${main}${externalMedia}</body>\n</html>\n`;
   const directory = page.route === '/' ? dist : path.join(dist, page.route.slice(1));
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'index.html'), html);
