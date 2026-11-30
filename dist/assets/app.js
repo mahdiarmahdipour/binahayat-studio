@@ -94,6 +94,15 @@
     }
     function show(index) {
       current = index;
+      const preview = slides[index].querySelector('img[data-full-src]');
+      if (preview) {
+        const fullImage = preview.cloneNode();
+        const source = preview.dataset.fullSrc;
+        delete preview.dataset.fullSrc;
+        delete fullImage.dataset.fullSrc;
+        fullImage.src = source;
+        fullImage.decode().then(() => preview.replaceWith(fullImage)).catch(() => {});
+      }
       slides.forEach((slide, i) => {
         const active = i === index;
         slide.classList.toggle('slide-active', active);
