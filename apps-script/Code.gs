@@ -4,7 +4,7 @@
  */
 const STUDIO_ = Object.freeze({
   recipient: 'binahayatstudio.ai@gmail.com',
-  origin: 'https://mahdiarmahdipour.github.io',
+  origin: 'https://binahayatstudio.ir',
   folderName: 'Binahayat Studio - Collaboration Requests',
   maxRawBytes: 150000,
   maxJsonBytes: 30000,
