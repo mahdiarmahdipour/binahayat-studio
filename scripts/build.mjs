@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
+const siteOrigin = 'https://binahayatstudio.ir';
+const canonicalUrl = route => new URL(route === '/' ? '/' : route.replace(/\/+$/, '') + '/', siteOrigin).href;
 const metadata = JSON.parse(await readFile(path.join(root, 'content/pages.json'), 'utf8'));
 const videos = JSON.parse(await readFile(path.join(root, 'content/aparat-videos.json'), 'utf8'));
 const frameVideo = JSON.parse(await readFile(path.join(root, 'content/frame-video.json'), 'utf8'));
@@ -103,12 +105,15 @@ for (const page of metadata) {
   const preload = page.route === '/' || page.route.startsWith('/blog') ? fontPreloads : '';
   const appScript = page.route === '/' ? '/assets/app.js?v=2' : '/assets/app.js';
   const externalMedia = page.route === '/blog/openai-devday-2026' ? '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>' : '';
-  const html = `<!doctype html>\n<html lang="fa" dir="rtl" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escape(page.title)}</title>\n<meta name="description" content="${escape(page.description)}">\n<meta name="color-scheme" content="light dark">\n<link rel="icon" href="/assets/logo-icon.jpg">\n${preload}<script src="/assets/theme-init.js"></script>\n<link rel="stylesheet" href="/assets/reference.css">\n<link rel="stylesheet" href="/assets/theme.css?v=woff2">\n${extraCss}${collaborationScripts}<script src="${appScript}" defer></script>\n</head>\n<body${page.route.startsWith('/plus') ? ' class="site-plus"' : ''}>${main}${externalMedia}</body>\n</html>\n`;
+  const html = `<!doctype html>\n<html lang="fa" dir="rtl" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escape(page.title)}</title>\n<meta name="description" content="${escape(page.description)}">\n<link rel="canonical" href="${escape(canonicalUrl(page.route))}">\n<meta name="color-scheme" content="light dark">\n<link rel="icon" href="/assets/logo-icon.jpg">\n${preload}<script src="/assets/theme-init.js"></script>\n<link rel="stylesheet" href="/assets/reference.css">\n<link rel="stylesheet" href="/assets/theme.css?v=woff2">\n${extraCss}${collaborationScripts}<script src="${appScript}" defer></script>\n</head>\n<body${page.route.startsWith('/plus') ? ' class="site-plus"' : ''}>${main}${externalMedia}</body>\n</html>\n`;
   const directory = page.route === '/' ? dist : path.join(dist, page.route.slice(1));
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'index.html'), html);
 }
 const home = await readFile(path.join(dist, 'index.html'), 'utf8');
 const header = siteHeader('/404').replace('class="nav"', 'id="main-nav" class="nav"').replace('class="menu-button"', 'class="menu-button" aria-controls="main-nav"');
-await writeFile(path.join(dist, '404.html'), home.replace(/<main>[\s\S]*?<\/main>/, `<main class="not-found" id="top">${header}<div><b>۴۰۴</b><h1>این صفحه پیدا نشد.</h1><a class="button button-primary" href="/">بازگشت به خانه ↙</a></div></main>`).replace(/<title>.*?<\/title>/, '<title>صفحه پیدا نشد | بی‌نهایت</title>'));
+await writeFile(path.join(dist, '404.html'), home.replace(/^<link rel="canonical"[^>]*>\n/m, '').replace(/<main>[\s\S]*?<\/main>/, `<main class="not-found" id="top">${header}<div><b>۴۰۴</b><h1>این صفحه پیدا نشد.</h1><a class="button button-primary" href="/">بازگشت به خانه ↙</a></div></main>`).replace(/<title>.*?<\/title>/, '<title>صفحه پیدا نشد | بی‌نهایت</title>'));
+const sitemapEntries = metadata.map(({ route }) => `  <url><loc>${escape(canonicalUrl(route))}</loc></url>`).join('\n');
+await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`);
+await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\n`);
 console.log(`Built ${metadata.length} pages in ${dist}`);
