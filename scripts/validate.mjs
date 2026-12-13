@@ -25,7 +25,14 @@ function routeFor(filename) {
 }
 
 const files = await filesIn(dist);
-const htmlFiles = files.filter(filename => filename.endsWith('.html'));
+const verificationFile = path.join(dist, 'googleb788543e91ed8c24.html');
+const htmlFiles = files.filter(filename => filename.endsWith('.html') && filename !== verificationFile);
+if (files.includes(verificationFile)) {
+  const proof = await fs.readFile(verificationFile, 'utf8');
+  if (proof.trimEnd() !== 'google-site-verification: googleb788543e91ed8c24.html') {
+    report('Invalid Google Search Console verification file.');
+  }
+}
 const pages = htmlFiles.filter(filename => path.relative(dist, filename) !== '404.html');
 const pageMetadata = JSON.parse(await fs.readFile(path.join(projectRoot, 'content/pages.json'), 'utf8'));
 if (pages.length !== pageMetadata.length) report(`Expected ${pageMetadata.length} pages excluding 404.html; found ${pages.length}.`);
